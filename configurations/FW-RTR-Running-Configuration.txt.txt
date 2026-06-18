@@ -1,0 +1,165 @@
+========================================================
+Device: FW-RTR
+Role: Enterprise Firewall Router
+Function:
+- Router-on-a-Stick
+- Inter-VLAN Routing
+- NAT/PAT
+- ACL Enforcement
+- AAA/RADIUS Authentication
+- SSH Management
+- Syslog Forwarding
+========================================================
+
+Building configuration...
+...
+
+Current configuration : 2709 bytes
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname FW-RTR
+!
+!
+!
+!
+!
+!
+!
+aaa new-model
+!
+aaa authentication login default group radius local 
+!
+!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+username backupadmin secret 5 $1$mERr$eWi6mFMnR/xfVeOtDiyLJ/
+!
+!
+license udi pid CISCO2911/K9 sn FTX152427C2-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip ssh version 2
+ip domain-name enterprise.local
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+ ip nat inside
+!
+interface GigabitEthernet0/0.20
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.0
+ ip nat inside
+!
+interface GigabitEthernet0/0.30
+ encapsulation dot1Q 30
+ ip address 192.168.30.1 255.255.255.0
+ ip nat inside
+!
+interface GigabitEthernet0/0.40
+ encapsulation dot1Q 40
+ ip address 192.168.40.1 255.255.255.0
+ ip nat inside
+ ip access-group 141 in
+!
+interface GigabitEthernet0/0.99
+ encapsulation dot1Q 99
+ ip address 192.168.99.1 255.255.255.0
+ ip nat inside
+ ip access-group 170 in
+!
+interface GigabitEthernet0/1
+ description LINK_TO_DMZ
+ ip address 172.16.50.1 255.255.255.0
+ ip nat inside
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ description LINK_TO_HQ-EDGE
+ ip address 10.0.0.1 255.255.255.252
+ ip nat outside
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+!
+ip nat inside source list 1 interface GigabitEthernet0/2 overload
+ip classless
+ip route 0.0.0.0 0.0.0.0 10.0.0.2 
+ip route 192.168.60.0 255.255.255.0 10.0.0.2 
+!
+ip flow-export version 9
+!
+!
+access-list 1 permit 192.168.10.0 0.0.0.255
+access-list 1 permit 192.168.20.0 0.0.0.255
+access-list 1 permit 192.168.30.0 0.0.0.255
+access-list 1 permit 192.168.40.0 0.0.0.255
+access-list 1 permit 172.16.50.0 0.0.0.255
+access-list 140 deny ip 192.168.40.0 0.0.0.255 192.168.10.0 0.0.0.255
+access-list 140 deny ip 192.168.40.0 0.0.0.255 192.168.20.0 0.0.0.255
+access-list 140 deny ip 192.168.40.0 0.0.0.255 192.168.30.0 0.0.0.255
+access-list 140 deny ip 192.168.40.0 0.0.0.255 host 172.16.50.20
+access-list 140 permit ip any any
+access-list 170 deny ip 192.168.40.0 0.0.0.255 192.168.99.0 0.0.0.255
+access-list 170 deny ip 192.168.60.0 0.0.0.255 192.168.99.0 0.0.0.255
+access-list 170 permit ip any any
+access-list 141 deny ip 192.168.40.0 0.0.0.255 192.168.99.0 0.0.0.255
+access-list 141 permit ip any any
+!
+banner motd ^CTEST2^C
+!
+radius server 172.16.50.40
+ address ipv4 172.16.50.40 auth-port 1645
+ key RadiusKey123
+!
+!
+!
+logging 172.16.50.20
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login authentication default
+ transport input ssh
+!
+!
+!
+end
