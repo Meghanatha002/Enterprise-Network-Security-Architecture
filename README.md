@@ -1,295 +1,379 @@
 # Enterprise Network Security Architecture
 
-> **A secure multi-segment enterprise network designed and implemented using Cisco Packet Tracer, featuring VLAN segmentation, inter-VLAN routing, ACL-based traffic control, NAT/PAT, DMZ architecture, AAA/RADIUS authentication, SSH, centralized Syslog logging, DNS services, and comprehensive security validation.**
+> **A secure multi-segment enterprise network designed and implemented using Cisco Packet Tracer, demonstrating enterprise-grade routing, switching, network segmentation, centralized authentication, secure administration, and layered security controls.**
 
 ---
 
-## Network Topology
+## Enterprise Network Topology
 
-> 
-<img width="1342" height="1010" alt="01-network-topology-overview png" src="https://github.com/user-attachments/assets/a83ac869-ffe5-4345-807e-a7f2b5c7920b" />
+![Enterprise Network Topology](screenshots/01-network-topology-overview.png.png)
+
+---
+
+# Project Overview
+
+This repository showcases the design, implementation, and validation of a secure enterprise network that simulates a realistic corporate environment consisting of a Headquarters network, Branch Office, dedicated DMZ, and a simulated Internet Service Provider (ISP).
+
+The project was developed to demonstrate how multiple networking and cybersecurity technologies work together within a unified enterprise infrastructure rather than as isolated configurations. It incorporates secure network segmentation, inter-VLAN routing, centralized authentication, secure device management, traffic filtering, network monitoring, and enterprise services while following defense-in-depth security principles.
+
+Every component was implemented, tested, validated, and documented through practical configuration and verification exercises. The repository also includes a comprehensive **60+ page technical report**, Cisco Packet Tracer project files, device configurations, and validation screenshots.
 
 ---
 
-## Project Overview
+# Quick Access
 
-This project demonstrates the design, implementation, and validation of a secure enterprise network based on industry-standard networking and cybersecurity practices. The network simulates a real-world enterprise environment consisting of a Headquarters network, Branch Office, DMZ, and simulated ISP, while implementing multiple layers of security to protect organizational resources.
+## Documentation
 
-The project was designed with a strong emphasis on **network segmentation, secure administration, centralized authentication, service isolation, access control, and monitoring**. Rather than implementing networking technologies independently, each component was integrated into a unified enterprise architecture following a defense-in-depth security approach.
+📄 **Enterprise Network Security Report (PDF)**
 
-A comprehensive **60+ page technical report** documenting the design decisions, implementation process, validation methodology, and security analysis is included in this repository.
+```
+docs/Enterprise_Network_Security_Report.pdf
+```
 
 ---
+
+## Cisco Packet Tracer Project
+
+📦 **Enterprise Network Security Architecture**
+
+```
+packet-tracer/Enterprise_Network_Security_Architecture.pkt
+```
+
+---
+
+## Device Configurations
+
+Cisco IOS running configurations for the primary network devices are available in:
+
+```
+configurations/
+```
+
+---
+
+## Validation Screenshots
+
+Configuration and validation evidence can be found in:
+
+```
+screenshots/
+```
 
 ---
 
 # Project Statistics
 
-| Metric                  | Details 
-|-------------------------|-----------------------------------------
-| Project Type            | Enterprise Network Security Architecture 
-| Network Sites           | Headquarters, Branch Office, DMZ, ISP 
-| Routers                 | 4 
-| Switches                | 3 
-| VLANs                   | 5 (Admin, HR, IT, Guest, Management) 
-| Enterprise Services     | DNS, Web, AAA/RADIUS, Syslog 
-| Routing                 | Router-on-a-Stick, Static Routing 
-| Security Technologies   | ACLs, NAT/PAT, DMZ, AAA, SSH, Syslog 
-| Documentation           | 60+ Page Technical Report 
-| Validation              | End-to-End Functional & Security Testing 
+| Category              | Details |
+|-----------------------|----------|
+| Project Type          | Enterprise Network Security Architecture |
+| Network Sites         | Headquarters, Branch Office, DMZ, ISP |
+| Routers               | 4 |
+| Switches              | 3 |
+| VLANs                 | 5 |
+| Enterprise Services   | DNS, HTTP, AAA/RADIUS, Syslog |
+| Routing               | Router-on-a-Stick, Static Routing |
+| Security Technologies | VLANs, ACLs, NAT/PAT, DMZ, AAA, SSH, Syslog |
+| Documentation         | 60+ Page Technical Report |
+| Validation            | End-to-End Functional & Security Testing |
+
+---
 
 # Key Features
 
-- VLAN Segmentation
-- Router-on-a-Stick Inter-VLAN Routing
-- Static Routing
+### Enterprise Networking
+
+- Multi-site enterprise network architecture
+- VLAN-based network segmentation
+- IEEE 802.1Q trunking
+- Router-on-a-Stick inter-VLAN routing
+- Static routing between enterprise locations
+- Headquarters and Branch Office connectivity
+
+### Network Security
+
 - Access Control Lists (ACLs)
 - Network Address Translation (NAT/PAT)
-- Dedicated DMZ Architecture
-- AAA / RADIUS Authentication
-- Secure Shell (SSH) Administration
-- Centralized Syslog Logging
-- DNS Services
+- Dedicated Demilitarized Zone (DMZ)
+- Defense-in-Depth architecture
+- Secure network segmentation
+
+### Identity & Access Management
+
+- AAA authentication
+- RADIUS integration
+- Secure Shell (SSH) administration
+
+### Enterprise Services
+
+- DNS Server
 - HTTP Web Server
-- Branch Office Connectivity
-- Management VLAN
-- Enterprise Security Validation
-- Comprehensive Technical Documentation
+- Centralized Syslog Logging
+
+### Validation
+
+- Functional testing
+- Security validation
+- Connectivity verification
+- Access control validation
+- End-to-end enterprise testing
+
+---
+
+# Validation Gallery
+
+The following screenshots demonstrate successful implementation and validation of the major networking and security components.
+
+## Enterprise Topology
+
+![Enterprise Topology](screenshots/01-network-topology-overview.png.png)
+
+---
+
+## VLAN Segmentation
+
+![VLAN Validation](screenshots/02-vlan-segmentation-validation.png.png)
+
+---
+
+## Access Control Lists
+
+![ACL Validation](screenshots/05-fw-rtr-acl-validation.png.png)
+
+---
+
+## Network Address Translation (NAT/PAT)
+
+![NAT Validation](screenshots/07-nat-pat-translations.png.png)
+
+---
+
+## AAA Authentication
+
+![AAA Validation](screenshots/08-aaa-users-radius-clients-configuration.png.png)
+
+---
+
+## Centralized Syslog Logging
+
+![Syslog Validation](screenshots/10-centralized-syslog-monitoring.png.png)
+
+---
+
+## Web Server Validation
+
+![Web Server](screenshots/13-web-server-access-validation.png.png)
 
 ---
 
 # Enterprise Architecture
 
-The simulated enterprise consists of four primary network zones:
+The enterprise network is divided into four logical zones:
 
 - Headquarters Network
 - Branch Office
-- Demilitarized Zone (DMZ)
-- Simulated Internet Service Provider (ISP)
+- Dedicated DMZ
+- Simulated ISP
 
-The Headquarters network is logically segmented into multiple departments using VLANs. Inter-VLAN communication is controlled through a dedicated Firewall Router implementing ACL-based security policies. Shared enterprise services such as DNS, Web, AAA, and Syslog are hosted inside a dedicated DMZ to isolate critical infrastructure from end-user networks.
+The Headquarters network is segmented into multiple VLANs representing different organizational departments. Inter-VLAN communication is performed through Router-on-a-Stick architecture on the Firewall Router, while security policies are enforced using Access Control Lists (ACLs).
 
-Branch office connectivity is established through static routing, while NAT/PAT enables internal users to securely communicate with external networks. Administrative access is protected through centralized AAA authentication and encrypted SSH management.
+Enterprise services including DNS, Web, AAA, and Syslog are isolated within a dedicated DMZ to improve security and reduce the attack surface. Internal users access these services through controlled network paths, while administrative access is secured using centralized AAA authentication and encrypted SSH management.
+
+Branch office connectivity is established through static routing, enabling secure communication between remote and headquarters networks while maintaining network segmentation and policy enforcement.
 
 ---
 
 # Technologies & Tools
-| Category                 | Technologies 
-|--------------------------|------------------------------------
-| Network Infrastructure   | Cisco Packet Tracer, Cisco IOS 
-| Routing                  | Static Routing, Router-on-a-Stick 
-| Switching                | VLANs, IEEE 802.1Q Trunking 
-| Network Security         | ACLs, NAT/PAT, DMZ 
-| Identity & Access        | AAA, RADIUS, SSH 
-| Monitoring               | Syslog 
-| Network Services         | DNS, HTTP 
-| Documentation            | Microsoft Word, GitHub 
 
+| Category                     | Technologies |
+|------------------------------|--------------|
+| Network Infrastructure       | Cisco Packet Tracer, Cisco IOS |
+| Routing                      | Static Routing, Router-on-a-Stick |
+| Switching                    | VLANs, IEEE 802.1Q Trunking |
+| Network Security             | Access Control Lists (ACLs), NAT/PAT, DMZ |
+| Identity & Access Management | AAA, RADIUS, SSH |
+| Monitoring & Logging         | Syslog |
+| Enterprise Services          | DNS, HTTP |
+| Documentation                | Microsoft Word, GitHub |
 
 ---
 
 # Security Controls
 
-| Security Control     | Purpose 
-|----------------------|-----------------------------------------------------------------
-| VLAN Segmentation    | Separates departments into isolated broadcast domains 
-| ACLs                 | Restricts unauthorized communication between network segments 
-| NAT/PAT              | Provides secure Internet connectivity using private addressing 
-| DMZ                  | Isolates enterprise services from internal user networks 
-| AAA / RADIUS         | Centralized administrator authentication 
-| SSH                  | Secure remote device management 
-| Syslog               | Centralized logging and monitoring 
-| Management VLAN      | Dedicated infrastructure management network 
+The enterprise network implements multiple layers of security to protect infrastructure, services, and user access.
+
+| Security Control            | Purpose |
+|-----------------------------|---------|
+| VLAN Segmentation           | Isolates departments into separate broadcast domains |
+| Access Control Lists (ACLs) | Restricts unauthorized communication between VLANs and network zones |
+| NAT/PAT                     | Enables secure Internet connectivity using private IP addressing |
+| Dedicated DMZ               | Separates enterprise services from internal users |
+| AAA / RADIUS                | Centralized administrator authentication |
+| Secure Shell (SSH)          | Encrypted remote administration |
+| Syslog                      | Centralized logging and monitoring |
+| Static Routing              | Controlled communication between enterprise locations |
 
 ---
 
 # Validation Summary
 
-The enterprise network was successfully validated through functional and security testing.
+Every major component of the network was validated through practical configuration and functional testing.
 
-| Validation         | Status 
-|--------------------|--------
-| VLAN Segmentation  | ✅ 
-| Inter-VLAN Routing | ✅ 
-| Static Routing     | ✅ 
-| ACL Enforcement    | ✅ 
-| NAT/PAT            | ✅ 
-| DNS Resolution     | ✅ 
-| Web Server Access  | ✅ 
-| AAA Authentication | ✅ 
-| SSH Login          | ✅ 
-| Syslog Logging     | ✅ 
-| Branch Connectivity| ✅ 
+| Validation                 | Status |
+|----------------------------|:------:|
+| VLAN Segmentation          | ✅ |
+| Inter-VLAN Routing         | ✅ |
+| Static Routing             | ✅ |
+| ACL Enforcement            | ✅ |
+| NAT/PAT                    | ✅ |
+| DNS Resolution             | ✅ |
+| HTTP Web Server            | ✅ |
+| AAA Authentication         | ✅ |
+| SSH Administration         | ✅ |
+| Syslog Logging             | ✅ |
+| Branch Office Connectivity | ✅ |
+
+The validation process included connectivity testing, routing verification, ACL enforcement, NAT translation, DNS resolution, centralized authentication, secure remote management, and logging verification to ensure the network operated as designed.
 
 ---
 
 # Skills Demonstrated
 
-This project demonstrates practical implementation and validation of enterprise networking and cybersecurity concepts commonly used in production environments.
+This project demonstrates hands-on implementation of enterprise networking and cybersecurity concepts commonly used within production environments.
 
-### Networking
-- Enterprise Network Design
-- VLAN Segmentation
+### Enterprise Networking
+
+- Enterprise Network Architecture
+- VLAN Design & Segmentation
 - IEEE 802.1Q Trunking
-- Inter-VLAN Routing (Router-on-a-Stick)
+- Router-on-a-Stick
 - Static Routing
 - IP Addressing & Subnetting
 - Branch Office Connectivity
 
 ### Network Security
+
 - Access Control Lists (ACLs)
 - Network Address Translation (NAT/PAT)
-- Demilitarized Zone (DMZ) Design
-- Network Segmentation
-- Defense-in-Depth Architecture
+- Defense-in-Depth
+- Demilitarized Zone (DMZ)
+- Secure Network Segmentation
 
-### Infrastructure Management
-- AAA / RADIUS Authentication
+### Identity & Access Management
+
+- AAA Authentication
+- RADIUS Integration
 - Secure Shell (SSH)
+
+### Infrastructure Services
+
+- DNS
+- HTTP
 - Centralized Syslog Logging
-- DNS Services
-- HTTP Web Services
 
 ### Professional Skills
-- Enterprise Network Architecture
-- Security Policy Implementation
+
+- Enterprise Infrastructure Design
+- Security Architecture
 - Infrastructure Troubleshooting
 - Network Validation & Testing
 - Technical Documentation
-- Security-Focused Design
-
-
----
-
-# Repository Structure
-
-```text
-Enterprise-Network-Security-Architecture/
-│
-├── docs/
-│   ├── Enterprise_Network_Security_Report.pdf
-│   └── Enterprise_Network_Security_Report.docx
-│
-├── packet-tracer/
-│   └── Enterprise_Network_Security_Architecture.pkt
-│
-├── screenshots/
-│   ├── Network Topology
-│   ├── VLAN Validation
-│   ├── Routing Validation
-│   ├── ACL Validation
-│   ├── NAT Validation
-│   ├── AAA Validation
-│   ├── SSH Validation
-│   ├── Syslog Validation
-│   ├── DNS Validation
-│   └── Web Server Validation
-│
-├── configurations/
-│   ├── FW-RTR Configuration
-│   ├── CORE-SW Configuration
-│   ├── HQ-EDGE Configuration
-│   └── BRANCH-RTR Configuration
-│
-├── README.md
-└── LICENSE
-```
-
+- Security Policy Implementation
 
 ---
 
 # Documentation
 
-A comprehensive technical report is included with this project, providing detailed documentation of the complete design, implementation, and validation process.
+A complete **60+ page technical report** accompanies this repository and documents the project from initial planning through final validation.
 
-The report includes:
+The documentation includes:
 
 - Executive Summary
-- Enterprise Network Architecture
-- IP Addressing & VLAN Design
-- Routing Architecture
+- Network Requirements
+- Enterprise Architecture
+- IP Addressing Plan
+- VLAN Design
+- Routing Implementation
+- Security Architecture
 - DMZ Design
-- Access Control Strategy
-- NAT/PAT Implementation
-- AAA / RADIUS Authentication
+- NAT/PAT Configuration
+- AAA & RADIUS Configuration
 - SSH Configuration
-- Centralized Syslog Logging
-- Security Validation & Testing
-- Results Analysis
-- Troubleshooting & Lessons Learned
-- Future Enhancements
+- Syslog Configuration
+- Validation Methodology
+- Testing Results
+- Troubleshooting Process
+- Lessons Learned
+- Future Improvements
 
-📄 **Report Location**
+The report is intended to provide a complete technical reference for the project while documenting the engineering decisions and implementation methodology.
 
-```
-docs/
-└── Enterprise_Network_Security_Report.pdf
-```
+---
 
+# Why This Project Stands Out
+
+Unlike a basic networking lab, this project was developed as a complete enterprise infrastructure simulation rather than a collection of isolated networking exercises.
+
+Key characteristics include:
+
+- Realistic multi-site enterprise topology
+- Layered security architecture
+- Secure administrative access
+- Centralized authentication
+- Dedicated DMZ for enterprise services
+- End-to-end validation and testing
+- Comprehensive technical documentation
+- Organized project repository including Packet Tracer files, Cisco IOS configurations, and validation evidence
+
+The objective was not simply to configure networking technologies, but to demonstrate how multiple technologies integrate to create a secure and manageable enterprise network.
 
 ---
 
 # Future Enhancements
 
-Although the current implementation successfully meets the project objectives, the architecture has been designed with scalability in mind. Future enhancements may include:
+Potential future improvements include:
 
 - Dynamic Routing using OSPF
-- IPSec Site-to-Site VPN for secure branch connectivity
+- IPSec Site-to-Site VPN
 - Zone-Based Firewall (ZBFW)
-- Multi-Factor Authentication (MFA) for administrative access
-- SIEM integration using Splunk or the Elastic Stack
-- Intrusion Detection / Prevention Systems (IDS/IPS)
-- Network redundancy and high availability
-- Infrastructure monitoring using SNMP and NetFlow
-- Software-Defined Networking (SDN) integration
-
-These enhancements would further improve scalability, resiliency, and security while aligning the architecture with modern enterprise networking practices.
-
----
-
-The report serves as a complete technical reference for the project and documents the engineering decisions, implementation process, validation methodology, and security considerations in detail.
-
-
-# Project Outcomes
-
-This project successfully demonstrates the practical implementation of enterprise networking and cybersecurity concepts within a realistic multi-site environment.
-
-### Successfully Implemented
-
-- Multi-VLAN Enterprise Network
-- Secure Inter-VLAN Routing
-- Layered Network Segmentation
-- ACL-Based Traffic Filtering
-- NAT/PAT for External Connectivity
-- Dedicated DMZ for Enterprise Services
-- Centralized AAA/RADIUS Authentication
-- Secure SSH Administration
-- Centralized Syslog Logging
-- Enterprise DNS & Web Services
-- Branch Office Connectivity
-- Comprehensive Functional and Security Validation
-
-The project combines networking, security, infrastructure management, and technical documentation into a single enterprise solution representative of real-world deployment practices.
-
----
+- Intrusion Detection / Prevention System (IDS/IPS)
+- SIEM integration using Splunk or Elastic Stack
+- High Availability (HSRP/VRRP)
+- SNMP-based Infrastructure Monitoring
+- Network Automation using Python and Ansible
 
 ---
 
 # About the Author
 
-**Meghanath Reddy**
+## Meghanath Reddy
 
 Master of Science in Cybersecurity  
-University of North Carolina at Charlotte
+**University of North Carolina at Charlotte**
 
-I am passionate about designing secure, scalable, and resilient network infrastructures while applying cybersecurity best practices to enterprise environments. My interests include Network Engineering, Network Security, Cloud Infrastructure, Cybersecurity, and Infrastructure Automation.
+### Certifications
+
+- Cisco Certified Network Associate (CCNA)
+- CompTIA Security+
+
+### Professional Experience
+
+- Network & Security Engineer
+- Graduate Teaching Assistant – Penetration Testing
+
+My interests include Enterprise Networking, Network Security, Cloud Infrastructure, Infrastructure Automation, and Cybersecurity. I enjoy designing secure, scalable, and resilient network architectures while applying industry best practices to solve real-world infrastructure challenges.
 
 ---
 
-# Connect With Me
+# Connect
 
-- **LinkedIn:** *(https://www.linkedin.com/in/meghanatha-reddy-p/)*
-- **GitHub:** *(Add your GitHub profile URL here)*
+**LinkedIn**
+
+https://www.linkedin.com/in/meghanatha-reddy-p/
+
+**GitHub**
+
+https://github.com/Meghanatha002
 
 ---
 
@@ -297,8 +381,14 @@ I am passionate about designing secure, scalable, and resilient network infrastr
 
 This project is licensed under the **MIT License**.
 
-See the `LICENSE` file for additional information.
+You are welcome to use this repository for learning and educational purposes. If you found this project useful, consider giving the repository a ⭐.
 
 ---
 
+## Acknowledgements
 
+This project was developed as part of my professional cybersecurity portfolio to demonstrate practical enterprise networking and security skills. It reflects the application of networking fundamentals, security best practices, structured validation, and comprehensive technical documentation in a realistic enterprise environment.
+
+---
+
+**Thank you for visiting this repository. Feedback, suggestions, and professional connections are always welcome.**
