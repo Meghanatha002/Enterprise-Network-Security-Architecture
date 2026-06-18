@@ -185,9 +185,6 @@ Enterprise-Network-Security-Architecture/
 │   ├── DNS Validation
 │   └── Web Server Validation
 │
-├── diagrams/
-│   └── Enterprise Network Topology
-│
 ├── configurations/
 │   ├── FW-RTR Configuration
 │   ├── CORE-SW Configuration
